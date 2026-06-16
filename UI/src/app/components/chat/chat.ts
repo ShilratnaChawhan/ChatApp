@@ -1,0 +1,16 @@
+import { Component, inject } from '@angular/core';
+import { ChatWindow } from '../chat-window/chat-window';
+import { ChatSidebar } from '../chat-sidebar/chat-sidebar';
+import { ChatService } from '../../services/chat';
+import { ChatRightSidebar } from '../chat-right-sidebar/chat-right-sidebar';
+
+@Component({
+  selector: 'app-chat',
+  imports: [ChatWindow,ChatSidebar,ChatRightSidebar],
+  templateUrl: './chat.html',
+  styleUrl: './chat.css'
+})
+export class Chat {
+  chatService = inject(ChatService)
+
+}

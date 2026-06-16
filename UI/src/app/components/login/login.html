@@ -1,0 +1,47 @@
+<form #loginForm="ngForm" (ngSubmit)="login()" class="md:flex justify-center px-20 bg-white gap-10">
+
+    <div class="h-auto w-3/5" style="background-image: url('https://material.angular.dev/'); background-repeat: none;">
+    </div>
+    <div class="bg-white my-10 roundd md:w-1/4 flex flex-col gap-3 shadow-sm drop-shadow-md">
+        <div class="text-center">
+            <div class="text-2xl my-2 font-medium">
+                Login
+            </div>
+        </div>
+
+        <div class="w-full p-2">
+            <mat-form-field class="w-full" apperance="fill">
+                <mat-label>Email</mat-label>
+                <input matInput name="email" required [(ngModel)]="email" #emailModel="ngModel" placeholder="email">
+                @if(emailModel.errors?.['required']){
+                <mat-error>
+                    email is required
+                </mat-error>
+                }
+
+            </mat-form-field>
+
+            <mat-form-field class="w-full" apperance="fill">
+                <mat-label>Password</mat-label>
+                <input matInput [type]="hide() ? 'text' : 'password'" name="password" [(ngModel)]="password"
+                    #passwordModel="ngModel" required placeholder="password">
+                <mat-icon (click)="toggelPassword($event)" matSuffix class="bg-blue-800">
+                    {{hide() ? 'visibility_off' : 'visibility'}}
+                </mat-icon>
+
+                @if(passwordModel.errors?.['required']){
+                <mat-error>
+                    passwordModel is required
+                </mat-error>
+                }
+            </mat-form-field>
+
+            <button type="submit" [disabled]="!loginForm.valid"
+                class="w-full mb-5 bg-blue-900 text-white rounded-md p-2 disabled:opacity-30">Register</button>
+
+            <button class="font-bold text-sm">
+                dont have an account <p [routerLink]="'/register'">Register</p>
+            </button>
+        </div>
+    </div>
+</form>

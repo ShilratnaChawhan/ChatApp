@@ -1,0 +1,75 @@
+<div class="p-4">
+    <div class="flex items-center justify-between bg-white z-10 sticky top-0 p-1 w-full">
+        <div class="flex items-center">
+            <img class="h-10 w-10 rounded-full border-gray-100 border-2 object-cover"
+                [src]="(authService.currentLoggedUser!.profilePicture || 'paste randome image')" alt="profile picture">
+            <div class="font-medium ml-2 text-gray-500">
+                {{authService.currentLoggedUser?.fullName}}
+            </div>
+        </div>
+        <div>
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+                <mat-icon>more_vert</mat-icon>
+            </button>
+
+            <mat-menu #menu="matMenu">
+                <button (click)="logout()" mat-menu-icon>
+                    <mat-icon>logout</mat-icon>
+                    <span>
+                        logout
+                    </span>
+                </button>
+            </mat-menu>
+        </div>
+    </div>
+    <div class="relative fle mt-4 items-center gap-2 justify-between">
+        <input type="text" placeholder="search" class="bg-slate-100 border-1 focus:ring-1 w-full mb-3 p-1 pl-10 px-3">
+        <mat-icon class="abosulute text-gray-400 left-2 top-1 pr-3">search</mat-icon>
+    </div>
+    <div class="py-1 flex md:block overflow-y-auto scroll-smooth">
+        @for(user of chatService.onlineUsers(); track user){
+        <div (click)="openChatWindow(user)" class="flex
+        flex-col md:flex-row items-center gap-2 py-2">
+            <div class="w-12 h-12 round-full object-cover overlow-hidden">
+                <img [src]="user.profilePicture" class="w-full h-full object-cover" alt="profile picture">
+            </div>
+            @if(user.isOnline){
+            <div class="ml-auto md:hidden font-medium text-xs">
+                <div class="bg-green-700 w-2 h-3 abosulute right-0 rounded-full">
+
+                </div>
+            </div>
+            }@else{
+            <div class="ml-auto md:hidden font-medium text-xs">
+                <div class="bg-red-100 w-2 h-3 abosulute right-0 rounded-full">
+
+                </div>
+            </div>
+            }
+            <div>
+                <span class="text-base text-gray-600 font-normal">
+                    {{user!.fullName.split(" ")[0] | titlecase}}
+                </span>
+                <p class="texxt-xs tet-slate-400"> {{user.unreadCount ? user.unreadCount + 'new messages' : ''}}</p>
+
+                @if(user!.isTyping){
+                <app-typing-indicator></app-typing-indicator>
+                }
+            </div>
+            @if(user.isOnline){
+            <div class="ml-auto font-medium hidden md:block text-xs">
+                <div class="bg-green-700 w-2 h-2 rounded-full">
+
+                </div>
+            </div>
+            }@else{
+            <div class="ml-auto font-medium hidden md:block text-xs">
+                <div class="bg-red-100 w-2 h-2 rounded-full">
+
+                </div>
+            </div>
+            }
+        </div>
+        }
+    </div>
+</div>
